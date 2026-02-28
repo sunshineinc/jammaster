@@ -1,0 +1,166 @@
+# ⚡ Quick Start - JamMaster
+
+## Início Rápido (5 minutos)
+
+### 1️⃣ Configurar Firebase (2 min)
+```
+1. Vá para https://console.firebase.google.com/
+2. Criar novo projeto "JamMaster"
+3. Ativar Firestore Database
+4. Baixar credenciais (Service Account)
+```
+
+### 2️⃣ Backend (1 min)
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Edite .env com suas credenciais Firebase
+npm run dev
+```
+
+### 3️⃣ Frontend (1 min)
+```bash
+cd frontend
+npm install
+cp .env.example .env
+# Edite .env com sua config Firebase Web
+# Copie a logo para frontend/public/logo.png
+npm run dev
+```
+
+### 4️⃣ Acessar (1 min)
+```
+1. Abra http://localhost:3000
+2. Registre-se
+3. Crie sua primeira equipe!
+```
+
+## 🎯 Principais Funcionalidades
+
+### Sistema de Equipes
+- Criar equipes com timer de jam configurável
+- Convidar membros por username
+- Notificações integradas no site
+
+### Tarefas Inteligentes
+- **Priorização automática** baseada em:
+  - Urgência do prazo
+  - Prioridade manual
+  - Tempo restante da jam
+  - Dependências
+- Kanban board visual
+- Atribuição a membros
+
+### Notificações
+- Convites de equipe
+- Lembretes de tarefas (24h, 6h, 1h antes)
+- Alertas de fim de jam
+
+### Admin
+- Dashboard com estatísticas
+- Gerenciar usuários
+- Promover/rebaixar admins
+- Visualizar todas equipes e tarefas
+
+## 📁 Estrutura Rápida
+
+```
+jammaster/
+├── backend/          # API Node.js + Express
+│   ├── src/
+│   │   ├── controllers/  # Lógica de negócio
+│   │   ├── routes/       # Endpoints da API
+│   │   └── server.js     # Servidor + Cron jobs
+│   └── .env          # Config Firebase + JWT
+├── frontend/         # React App
+│   ├── src/
+│   │   ├── pages/        # Login, Dashboard, Teams, etc
+│   │   └── components/   # Layout, etc
+│   └── .env          # Config Firebase Web
+└── render.yaml       # Deploy automático
+```
+
+## 🚀 Deploy Render (Blueprint)
+
+```bash
+1. git push para GitHub
+2. Render.com → New Blueprint
+3. Conectar repositório
+4. Configurar env vars
+5. Deploy! ✅
+```
+
+O `render.yaml` já está configurado!
+
+## 🎨 Customização da Logo
+
+A logo deve estar em: `frontend/public/logo.png`
+
+Formato recomendado:
+- PNG com fundo transparente
+- 512x512px ou similar
+- Cores: Roxo (#8b5cf6) e Laranja (#f59e0b)
+
+## 📝 Variáveis de Ambiente Essenciais
+
+**Backend (.env):**
+```env
+FIREBASE_PROJECT_ID=xxx
+FIREBASE_PRIVATE_KEY="-----BEGIN..."
+FIREBASE_CLIENT_EMAIL=xxx@xxx.iam.gserviceaccount.com
+JWT_SECRET=xxx
+```
+
+**Frontend (.env):**
+```env
+VITE_API_URL=http://localhost:3001/api
+VITE_FIREBASE_API_KEY=xxx
+VITE_FIREBASE_PROJECT_ID=xxx
+VITE_FIREBASE_APP_ID=xxx
+```
+
+## ⚡ Comandos Úteis
+
+```bash
+# Desenvolvimento (rodar ambos em terminais separados)
+cd backend && npm run dev
+cd frontend && npm run dev
+
+# Build para produção
+cd frontend && npm run build
+
+# Testar build de produção
+cd backend && npm start
+```
+
+## 🎯 Primeiro Uso
+
+1. **Registre-se** com qualquer email
+2. **Torne-se admin**: No Firestore, edite seu usuário e adicione `isAdmin: true`
+3. **Crie uma equipe** com timer de 48h (exemplo)
+4. **Convide amigos** (eles precisam estar registrados)
+5. **Crie tarefas** com diferentes prioridades
+6. **Veja a priorização automática** funcionando!
+
+## 🐛 Problemas Comuns
+
+**Erro de conexão Firebase:**
+- Verifique as credenciais no .env
+- Confirme que Firestore está ativado
+
+**CORS error:**
+- Configure FRONTEND_URL no backend/.env
+
+**Logo não aparece:**
+- Verifique se está em `frontend/public/logo.png`
+- Limpe cache do navegador
+
+## 📚 Mais Informações
+
+- Guia completo: `SETUP_GUIDE.md`
+- Documentação: `README.md`
+
+---
+
+**Pronto para jammear! 🎮🚀**
